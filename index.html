@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khalid Store - Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </head>
+<body>
+    <!-- Header/Navbar -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>KHALID STORE</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Welcome to Khalid Store</h2>
+                <p>Discover amazing products at affordable prices</p>
+                <a href="#products" class="btn">Shop Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Section (Hidden by default) -->
+    <div class="admin-container" id="admin-section" style="display: none;">
+        <h1>Order Management</h1>
+        <div class="order-filters">
+            <button class="filter-btn active" data-status="all">All Orders</button>
+            <button class="filter-btn" data-status="pending">Pending</button>
+            <button class="filter-btn" data-status="processing">Processing</button>
+            <button class="filter-btn" data-status="completed">Completed</button>
+            <button class="filter-btn" data-status="cancelled">Cancelled</button>
+        </div>
+        <div id="orders-list" class="orders-list"></div>
+    </div>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2>Our Products</h2>
+            <div class="product-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="electronics">Electronics</button>
+                <button class="filter-btn" data-filter="clothing">Clothing</button>
+                <button class="filter-btn" data-filter="home">Home</button>
+            </div>
+            <div class="product-grid" id="product-grid">
+                <!-- Products loaded dynamically from JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Slider -->
+    <div class="product-slider">
+        <button class="slider-btn prev-btn">&#10094;</button>
+        <div class="slider-container" id="sliderContainer">
+            <!-- Products loaded dynamically from JavaScript -->
+        </div>
+        <button class="slider-btn next-btn">&#10095;</button>
+    </div>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2>About Us</h2>
+            <p>Khalid Store is a leading online store dedicated to providing high-quality products at competitive prices. Our mission is to make shopping convenient, enjoyable, and accessible to everyone.</p>
+            <p>With a wide range of products and excellent customer service, we strive to be your go-to destination for all your shopping needs.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <div class="contact-content">
+                <form id="contact-form">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" placeholder="Your Message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Store Street, City, Pakistan</p>
+                    <p><i class="fas fa-phone"></i> +92 3226655291</p>
+                    <p><i class="fas fa-envelope"></i> haseebkha687.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Khalid Store</h3>
+                    <p>Your trusted online shopping destination.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/haseeb.bloch.497977" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://twitter.com/YourUsername" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/in/YourUsername" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Khalid Store. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Modal -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-content">
+            <span class="close-cart">&times;</span>
+            <h2>Your Shopping Cart</h2>
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items loaded dynamically -->
+            </div>
+            <div class="cart-total">
+                <p>Total: <span id="cart-total">$0.00</span></p>
+                <button class="btn checkout-btn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Buy Now Modal -->
+    <div class="modal" id="buyModal">
+        <div class="modal-content">
+            <span class="close-buy">&times;</span>
+            <div id="selectedProductInfo" style="font-weight: bold; margin-bottom: 15px;"></div>
+            <input type="hidden" id="selectedProduct">
+            <input type="hidden" id="selectedPrice">
+            <h2>Order Information</h2>
+            <form id="buyForm">
+                <div class="form-group">
+                    <label for="country">Country:</label>
+                    <input type="text" id="country" required value="Pakistan" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="state">State / Province:</label>
+                    <select id="state" required>
+                        <option value="" disabled selected>Select your province</option>
+                        <option value="Punjab">Punjab</option>
+                        <option value="Sindh">Sindh</option>
+                        <option value="Khyber Pakhtunkhwa">Khyber Pakhtunkhwa</option>
+                        <option value="Balochistan">Balochistan</option>
+                        <option value="Islamabad Capital Territory">Islamabad Capital Territory</option>
+                        <option value="Gilgit-Baltistan">Gilgit-Baltistan</option>
+                        <option value="Azad Jammu and Kashmir">Azad Jammu and Kashmir</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="city">City:</label>
+                    <select id="city" required>
+                        <option value="" disabled selected>Select your city</option>
+                        <option value="Multan">Multan</option>
+                        <option value="Bahawalpur">Bahawalpur</option>
+                        <option value="Islamabad">Islamabad</option>
+                        <option value="Lahore">Lahore</option>
+                        <option value="Karachi">Karachi</option>
+                        <option value="Lodhran">Lodhran</option>
+                        <option value="Peshawar">Peshawar</option>
+                        <option value="Faisalabad">Faisalabad</option>
+                        <option value="Quetta">Quetta</option>
+                        <option value="Sialkot">Sialkot</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="address">Full Address:</label>
+                    <textarea id="address" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number:</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <div class="cod-container">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1042/1042263.png" alt="Cash on Delivery">
+                    <div>
+                        <strong>Cash on Delivery</strong><br>
+                        Pay when you receive your order.
+                    </div>
+                </div>
+                <button type="submit" class="btn">Place Order</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkout-modal">
+        <div class="modal-content">
+            <span class="close-checkout">&times;</span>
+            <h2>Checkout</h2>
+            
+            <div class="order-summary">
+                <h3>Order Summary</h3>
+                <div id="checkout-items"></div>
+                <div class="order-total">
+                    <p>Total: <span id="checkout-total">$0.00</span></p>
+                </div>
+            </div>
+            
+            <form id="checkout-form">
+                <h3>Shipping Information</h3>
+                <div class="form-group">
+                    <label for="checkout-name">Full Name:</label>
+                    <input type="text" id="checkout-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkout-phone">Phone Number:</label>
+                    <input type="tel" id="checkout-phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkout-address">Full Address:</label>
+                    <textarea id="checkout-address" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="checkout-city">City:</label>
+                    <input type="text" id="checkout-city" required>
+                </div>
+                
+                <div class="payment-method">
+                    <h3>Payment Method</h3>
+                    <div class="cod-option">
+                        <input type="radio" id="cod" name="payment" value="cod" checked>
+                        <label for="cod">Cash on Delivery (COD)</label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn">Place Order</button>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    </body>
+    </html>
+
+
+    <!-- Login Button -->
+<button id="loginBtn">Login</button>
+
+<!-- Login Form Modal -->
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" placeholder="Username" name="username" required>
+      <input type="password" placeholder="Password" name="password" required>
+      <button type="submit">Login</button>
+    </form>
+    <script>
+const loginBtn = document.getElementById('loginBtn');
+const loginModal = document.getElementById('loginModal');
+const closeBtn = document.querySelector('.close');
+
+loginBtn.addEventListener('click', () => {
+  loginModal.style.display = 'block';
+});
+
+closeBtn.addEventListener('click', () => {
+  loginModal.style.display = 'none';
+});
+
+window.addEventListener('click', (e) => {
+  if (e.target === loginModal) {
+    loginModal.style.display = 'none';
+  }
+});
+
+// Handle form submission
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const username = this.username.value;
+  const password = this.password.value;
+
+  // You can validate or send to server here
+  console.log('Username:', username, 'Password:', password);
+
+  loginModal.style.display = 'none';
+});
+</script>
+
+  </div>
+</div>
